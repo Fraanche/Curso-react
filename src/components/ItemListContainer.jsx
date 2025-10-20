@@ -1,7 +1,9 @@
 import { useState, useEffect } from "react";
-import { getProducts, getProductsByCategory } from "../data/products";
 import ItemList from "./ItemList";
 import { useParams } from "react-router-dom";
+
+import { collection, getDocs, query, where } from "firebase/firestore";
+import { db } from "../firebase/config";
 
 export default function ItemListContainer({ greeting }) {
   const [products, setProducts] = useState([]);
@@ -11,35 +13,34 @@ export default function ItemListContainer({ greeting }) {
 
   useEffect(() => {
     setLoading(true);
-    const asyncFunc = categoryId ? getProductsByCategory : getProducts;
 
-    asyncFunc(categoryId)
-      .then((response) => {
-        setProducts(response);
+    const productsRef = collection(db, "products");
+    const q = categoryId
+      ? query(productsRef, where("category", "==", categoryId))
+      : productsRef;
+
+    getDocs(q)
+      .then((resp) => {
+        const productsDB = resp.docs.map((doc) => ({
+          id: doc.id,
+          ...doc.data(),
+        }));
+        setProducts(productsDB);
       })
-      .catch((error) => {
-        console.error(error);
-      })
-      .finally(() => {
-        setLoading(false);
-      });
+      .catch((e) => console.error(e))
+      .finally(() => setLoading(false));
   }, [categoryId]);
 
   if (loading) {
-    return <h2>Cargando productos...</h2>;
+    return <h2 style={{ textAlign: "center" }}>Cargando productos...</h2>;
   }
 
   return (
-    <div style={styles.container}>
-      <h2>{categoryId ? `Categoría: ${categoryId}` : greeting}</h2>
+    <div>
+      <h2 style={{ textAlign: "center" }}>
+        {categoryId ? `Categoría: ${categoryId}` : greeting}
+      </h2>
       <ItemList products={products} />
     </div>
   );
 }
-
-const styles = {
-  container: {
-    padding: "20px",
-    textAlign: "center",
-  },
-};

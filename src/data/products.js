@@ -10,7 +10,7 @@ const products = [
     price: 2700,
     category: "miel",
     img: imgCuartoKilo,
-    stock: 100,
+    stock: 50,
     description:
       "Miel de pura de un cuarto kilo, extraída de nuestras colmenas ubicadas en Cardales, Buenos Aires.",
   },
@@ -20,7 +20,7 @@ const products = [
     price: 5200,
     category: "miel",
     img: imgMedioKilo,
-    stock: 100,
+    stock: 50,
     description:
       "Miel de pura de medio kilo, extraída de nuestras colmenas ubicadas en Cardales, Buenos Aires",
   },
@@ -30,14 +30,14 @@ const products = [
     price: 10200,
     category: "miel",
     img: imgUnKilo,
-    stock: 100,
+    stock: 50,
     description:
       "Miel de pura de un kilo, extraída de nuestras colmenas ubicadas en Cardales, Buenos Aires",
   },
   {
     id: "4",
     name: "Frasco de miel de 2 kilos",
-    price: 19800,
+    price: 20000,
     category: "miel",
     img: imgDosKilos,
     stock: 50,

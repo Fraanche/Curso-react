@@ -1,19 +1,26 @@
 import { FaShoppingCart } from "react-icons/fa";
+import { useCart } from "../context/CartContext";
+import { Link } from "react-router-dom";
 
 export default function CartWidget() {
+  const { totalQuantity } = useCart();
+
   return (
-    <div style={styles.cart}>
+    <Link to="/cart" style={styles.cartLink}>
       <FaShoppingCart size={20} />
-      <span style={styles.count}>0</span>
-    </div>
+      {}
+      {totalQuantity > 0 && <span style={styles.count}>{totalQuantity}</span>}
+    </Link>
   );
 }
 
 const styles = {
-  cart: {
+  cartLink: {
     display: "flex",
     alignItems: "center",
     gap: "5px",
+    textDecoration: "none",
+    color: "#3e2723",
   },
   count: {
     backgroundColor: "red",
